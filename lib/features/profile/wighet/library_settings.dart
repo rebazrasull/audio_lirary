@@ -59,6 +59,8 @@ class _LibrarySettingsState extends State<LibrarySettings> {
       icon: Icons.notifications_none,
       iconBg: Color(0xFF01567B),
     ),
+    
+    
   ];
 
   @override

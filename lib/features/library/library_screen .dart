@@ -1,115 +1,222 @@
 import 'package:flutter/material.dart';
 
-class LibraryScreen  extends StatefulWidget {
+class LibraryItem {
   final String title;
-  final String subtitle;
-  final IconData icon;
+  final String imageUrl;
 
-  const LibraryScreen({
-    super.key,
-    this.title = 'Coming Soon',
-    this.subtitle = 'This section is currently being crafted for your library.',
-    this.icon = Icons.auto_stories_rounded,
+  const LibraryItem({
+    required this.title,
+    required this.imageUrl,
   });
-
-  @override
-  State<LibraryScreen> createState() => _NewScreenState();
 }
 
-class _NewScreenState extends State<LibraryScreen> {
+class LibraryScreen extends StatefulWidget {
+  const LibraryScreen({super.key});
+
+  @override
+  State<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends State<LibraryScreen> {
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
+
+  final List<LibraryItem> _allItems = const [
+    LibraryItem(
+      title: 'Romance',
+      imageUrl:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdlfCm0kZWC8v8470aQboKDhZ0-DyL3207_cx1ZZTBKw&s=10',
+    ),
+    LibraryItem(
+      title: 'Mystery',
+      imageUrl:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzmRQb0GaVUQ0jXurg-cLrvIIBvDzfHM1se44U8knKXg&s=10',
+    ),
+    LibraryItem(
+      title: "Children's",
+      imageUrl:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXL3Imx82reZnJ4-2lTnsM0LGc35gxixuE1kyO4tlYyw&s=10',
+    ),
+    LibraryItem(
+      title: 'Horror',
+      imageUrl:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDxBVrUP5yCCmeMYd7F2xsvUD3tXehLQR7_Dfs31V7Bg&s=10',
+    ),
+    LibraryItem(
+      title: 'Fantasy',
+      imageUrl:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAg1MRXtvzgoCbsYDMI4JS0MS1dwLqnbRQtpH7ysR0iQ&s=10',
+    ),
+    LibraryItem(
+      title: 'Fiction',
+      imageUrl:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpiawFTWEuNnl4DKmgBop8_J8wMoqQaTifCHwQGuwW3A&s=10',
+    ),
+    LibraryItem(
+      title: 'Classics',
+      imageUrl:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBVCEwF60f9QM2Z6vfrgRCIugxgPTaCdDxrqRmFdhXug&s=10',
+    ),
+  ];
+
+  List<LibraryItem> get _filteredItems {
+    final query = _searchQuery.trim().toLowerCase();
+    if (query.isEmpty) return _allItems;
+    return _allItems
+        .where((item) => item.title.toLowerCase().contains(query))
+        .toList();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFF2B180B),
-            Color(0xFF140D08),
-          ],
-        ),
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 150),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                widget.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.4,
-                ),
-              ),
-              Expanded(
-                child: Center(
-                  child: Container(
-                    constraints: const BoxConstraints(maxWidth: 340),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                      vertical: 28,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF28190E).withValues(alpha: 0.9),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: const Color(0xFF8C5828).withValues(alpha: 0.45),
-                      ),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF3E2614),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Icon(
-                            widget.icon,
-                            color: const Color(0xFFE5A960),
-                            size: 28,
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        const Text(
-                          'Available Soon',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          widget.subtitle,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.72),
-                            fontSize: 13.5,
-                            height: 1.4,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
+    final items = _filteredItems;
+
+    return Scaffold(
+      backgroundColor: Colors.brown[900],
+      appBar: AppBar(
+        backgroundColor: Colors.brown[300],
+        title: const Text('Library'),
+        centerTitle: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.filter_list),
+            onPressed: () {
+              // TODO: Add sorting or filtering options
+            },
           ),
-        ),
+          IconButton(
+            icon: const Icon(Icons.more_vert),
+            onPressed: () {},
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: TextField(
+              controller: _searchController,
+              onChanged: (value) {
+                setState(() {
+                  _searchQuery = value;
+                });
+              },
+              decoration: InputDecoration(
+                hintText: 'Search genre...',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _searchQuery.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() {
+                            _searchQuery = '';
+                          });
+                        },
+                      )
+                    : null,
+                filled: true,
+                fillColor: Colors.brown[50],
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              ),
+            ),
+          ),
+          Expanded(
+            child: items.isEmpty
+                ? const Center(
+                    child: Text(
+                      'No matching genres found',
+                      style: TextStyle(color: Colors.white70, fontSize: 16),
+                    ),
+                  )
+                : GridView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                    itemCount: items.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      childAspectRatio: 2.0,
+                    ),
+                    itemBuilder: (BuildContext context, int index) {
+                      final item = items[index];
+                      return Card(
+                        clipBehavior: Clip.antiAlias,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: InkWell(
+                          onTap: () {
+                            // TODO: Navigate to genre books screen
+                          },
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              Image.network(
+                                item.imageUrl,
+                                fit: BoxFit.cover,
+                                loadingBuilder:
+                                    (context, child, loadingProgress) {
+                                  if (loadingProgress == null) return child;
+                                  return const Center(
+                                    child: CircularProgressIndicator(),
+                                  );
+                                },
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    color: Colors.brown[200],
+                                    child: const Center(
+                                      child: Icon(Icons.broken_image, size: 36),
+                                    ),
+                                  );
+                                },
+                              ),
+                              DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Colors.transparent,
+                                      Colors.black.withValues(alpha: 0.7),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                bottom: 10,
+                                left: 12,
+                                right: 12,
+                                child: Text(
+                                  item.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+        ],
       ),
     );
   }

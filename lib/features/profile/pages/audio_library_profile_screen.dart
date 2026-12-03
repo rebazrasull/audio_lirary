@@ -226,6 +226,98 @@ class _AudioLibraryProfileScreenState extends State<AudioLibraryProfileScreen> {
               ),
             ),
             const LibrarySettings(),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 14.0
+              ),
+              child:Card(
+              elevation: 0,
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
+                 borderRadius: BorderRadius.circular(8.0),
+           ),
+              clipBehavior: Clip.antiAlias,
+             child: InkWell(
+             onTap: () {
+              showDialog(
+                barrierDismissible: true,
+                context: context,
+                 builder: (context){
+                  return AlertDialog(
+                    
+                    title: Text('Sing Out'),
+                    content: Text(
+                      'Are you sure you want to sing out ?'
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          
+                        },
+                         child: Text(
+                          'No',
+                          style: TextStyle(
+                            color: Colors.green
+                          ),
+                          ),
+                         ),
+                            TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop();
+                          
+                        },
+                         child: Text(
+                          'Yes',
+                          style: TextStyle(
+                            color: Colors.red
+                          ),
+                          ),
+                         )
+                      ],
+
+                  );
+                 }
+                 );
+                  },
+                  child: Padding(
+                  padding:  EdgeInsets.symmetric(
+                    horizontal: 18.0,
+                     vertical: 14.0,
+                     ),
+               child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+             Container(
+            padding: EdgeInsets.all(10.0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8.0),
+              color: Colors.redAccent.withAlpha(100),
+            ),
+            child:  Icon(
+              Icons.exit_to_app,
+              color: Colors.red,
+              ),
+          ),
+            SizedBox(width: 14.0),
+               Text(
+                 'Sign Out',
+                style: TextStyle(
+                  fontSize: 16.0,
+                   fontWeight: FontWeight.bold
+                   ),
+               ),
+               Spacer(),
+                Icon(
+                  Icons.chevron_right,
+                  color: Color(0xFF6B7280),
+                ),
+                 ],
+                 ),
+               ),
+              ),
+       ) 
+            )
           ],
         ),
       ),
