@@ -1,5 +1,4 @@
 import 'package:audio_library/bottomnavbar/page/bottom_nav_bar.dart';
-import 'package:audio_library/features/profile/wighet/library_settings.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 

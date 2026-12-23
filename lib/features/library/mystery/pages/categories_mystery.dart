@@ -1,67 +1,83 @@
 import 'package:audio_library/features/home/audiobook/audio_book_details_screen.dart';
+import 'package:audio_library/features/library/library_screen%20.dart';
 import 'package:flutter/material.dart';
 
-class CategoryItem {
-  final String title;
-  final String subtitle;
-  final String imageUrl;
 
-  const CategoryItem({
+class CategoryItem{
+   final String title;
+  final String subtitle;
+   final String imageUrl;
+
+   const CategoryItem({
+    
     required this.title,
-    required this.subtitle,
-    required this.imageUrl,
-  });
+     required this.subtitle,
+      required this.imageUrl
+      });
 }
 
-class CategoriesPage extends StatelessWidget {
-  const CategoriesPage({super.key});
-
-  static const List<CategoryItem> _categories = [
+  
+   const List<CategoryItem> _categories = [
     CategoryItem(
-      title: 'Wired Love: A Romance of Dots and Dashes',
-      subtitle: 'Ella Cheever Thayer',
+      title: 'Danger at the Drawbridge',
+      subtitle: 'Mildred A. (Mildred Augustine) Wirt',
       imageUrl:
-          'https://cover.digitalbook.io/Wired_Love_A_Romance_of_Dots_and_Dashes.webp',
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/6275698-L.jpg',
     ),
     CategoryItem(
-      title: 'At Fault',
-      subtitle: 'Kate Chopin',
+      title: 'The Trees of Pride',
+      subtitle: 'G. K. (Gilbert Keith) Chesterton',
       imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/11513765-L.jpg',
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/5023535-L.jpg',
     ),
     CategoryItem(
-      title: 'The Knave of Diamonds',
-      subtitle: 'Ethel M. (Ethel May) Dell',
+      title: 'The Boy Scouts of the Flying Squadron',
+      subtitle: 'Robert Shaler',
       imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/2808113-L.jpg',
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/2757005-L.jpg',
     ),
        CategoryItem(
-      title: 'Who Cares? A Story of Adolescence',
-      subtitle: 'Cosmo Hamilton',
+      title: 'Hoofbeats on the Turnpike',
+      subtitle: 'Mildred A. (Mildred Augustine) Wirt',
       imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/2751720-L.jpg',
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/6275927-L.jpg',
     ),
        CategoryItem(
-      title: 'Aucassin and Nicolete',
-      subtitle: 'unknown',
+      title: 'The Arrow of Fire A Mystery Story for Boys',
+      subtitle: 'Roy J. (Roy Judson) Snell',
       imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/4808473-L.jpg',
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/12614454-L.jpg',
     ),
        CategoryItem(
-      title: 'The Bond of Black',
-      subtitle: 'William Le Queux',
+      title: 'The Boy Ranchers in Death Valley; Or, Diamond X and the Poison Mystery',
+      subtitle: 'Willard F. Baker',
       imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/8594082-L.jpg',
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/11564297-L.jpg',
     ),
   ];
+
+class CategoriesMystery extends StatelessWidget {
+  const CategoriesMystery({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.brown,
       appBar: AppBar(
-        title: const Text('Categories'),
-        backgroundColor: Colors.brown.shade800,
+       leading:GestureDetector(
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (context)=>LibraryScreen())
+              );
+        },
+        child: Icon(Icons.arrow_back_ios)
+        ),
+       automaticallyImplyLeading: false,
+       centerTitle: true,
+       elevation: 0.0,
+       title: Text('Categories Mystery',),
+         backgroundColor: Colors.brown.shade800,
         foregroundColor: Colors.white,
       ),
       body: ListView.builder(
