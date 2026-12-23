@@ -1,3 +1,4 @@
+import 'package:audio_library/features/library/widget/catagore.dart';
 import 'package:flutter/material.dart';
 
 class LibraryItem {
@@ -158,7 +159,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         ),
                         child: InkWell(
                           onTap: () {
-                            // TODO: Navigate to genre books screen
+                            Navigator.of(context).push(
+                              MaterialPageRoute(builder:(context)=>CategoriesPage())
+                              );
                           },
                           child: Stack(
                             fit: StackFit.expand,

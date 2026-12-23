@@ -1,3 +1,4 @@
+import 'package:audio_library/features/profile/libraysettings/night_light.dart';
 import 'package:flutter/material.dart';
 
 class _LibrarySettingItem {
@@ -5,66 +6,89 @@ class _LibrarySettingItem {
   final String subtitle;
   final IconData icon;
   final Color iconBg;
+  final VoidCallback? onTap;
 
   const _LibrarySettingItem({
     required this.title,
     required this.subtitle,
     required this.icon,
     required this.iconBg,
+    this.onTap,
   });
 }
 
 class LibrarySettings extends StatefulWidget {
-  const LibrarySettings({super.key});
+  final bool isLightMode;
+  final ValueChanged<bool> onThemeChanged;
+
+  const LibrarySettings({
+    super.key,
+    required this.isLightMode,
+    required this.onThemeChanged,
+  });
 
   @override
   State<LibrarySettings> createState() => _LibrarySettingsState();
 }
 
 class _LibrarySettingsState extends State<LibrarySettings> {
-  final List<_LibrarySettingItem> _items = const [
+  late final List<_LibrarySettingItem> _items = [
     _LibrarySettingItem(
       title: 'Playback Speed',
       subtitle: '1.0x Normal',
       icon: Icons.speed,
-      iconBg: Color(0xFF1565C0),
+      onTap: () {},
+      iconBg: const Color(0xFF1565C0),
     ),
     _LibrarySettingItem(
       title: 'Audio Quality',
       subtitle: 'High (AAC 256kbps)',
       icon: Icons.graphic_eq,
-      iconBg: Color(0xFF00CF95),
+      onTap: () {},
+      iconBg: const Color(0xFF00CF95),
     ),
     _LibrarySettingItem(
       title: 'Downloads',
       subtitle: 'Wi-Fi only',
       icon: Icons.download_for_offline_outlined,
-      iconBg: Color(0xFF20374A),
+      onTap: () {},
+      iconBg: const Color(0xFF20374A),
     ),
     _LibrarySettingItem(
       title: 'Sleep Timer',
       subtitle: 'Off',
       icon: Icons.bedtime_outlined,
-      iconBg: Color(0xFFFE69AE),
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) =>ThemeSelectorApp (
+              
+            ),
+          ),
+        );
+      },
+      iconBg: const Color(0xFFFE69AE),
     ),
     _LibrarySettingItem(
       title: 'Offline Storage',
       subtitle: '1.4 GB used',
       icon: Icons.sd_storage_outlined,
-      iconBg: Color(0xFF4B5A82),
+      onTap: () {},
+      iconBg: const Color(0xFF4B5A82),
     ),
     _LibrarySettingItem(
       title: 'Notifications',
       subtitle: 'New releases & reminders',
       icon: Icons.notifications_none,
-      iconBg: Color(0xFF01567B),
+      onTap: () {},
+      iconBg: const Color(0xFF01567B),
     ),
-    
-    
   ];
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -78,17 +102,14 @@ class _LibrarySettingsState extends State<LibrarySettings> {
           ),
           child: Card(
             elevation: 0,
-            color: Colors.white,
+            color: colorScheme.surfaceContainerLow,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12.0),
             ),
             child: InkWell(
               borderRadius: BorderRadius.circular(12.0),
-              onTap: () {
-                
-              },
+              onTap: item.onTap,
               child: ListTile(
-               
                 leading: Container(
                   padding: const EdgeInsets.all(10.0),
                   decoration: BoxDecoration(
@@ -102,21 +123,21 @@ class _LibrarySettingsState extends State<LibrarySettings> {
                 ),
                 title: Text(
                   item.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1F2937),
+                    color: colorScheme.onSurface,
                   ),
                 ),
                 subtitle: Text(
                   item.subtitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
-                    color: Color(0xFF6B7280),
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
-                trailing: const Icon(
+                trailing: Icon(
                   Icons.chevron_right,
-                  color: Color(0xFF6B7280),
+                  color: colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
@@ -126,4 +147,3 @@ class _LibrarySettingsState extends State<LibrarySettings> {
     );
   }
 }
-

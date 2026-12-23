@@ -225,14 +225,17 @@ class _AudioLibraryProfileScreenState extends State<AudioLibraryProfileScreen> {
                 ],
               ),
             ),
-            const LibrarySettings(),
+            LibrarySettings(
+              isLightMode: true,
+               onThemeChanged: (bool value) {  }
+               ,),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: 14.0
               ),
               child:Card(
               elevation: 0,
-              color: Colors.white,
+              color: Colors.white10,
               shape: RoundedRectangleBorder(
                  borderRadius: BorderRadius.circular(8.0),
            ),

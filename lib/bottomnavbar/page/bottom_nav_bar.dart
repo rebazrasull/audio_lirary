@@ -25,12 +25,14 @@ class _BottomNavBarState extends State<BottomNavBar> {
    HomeScreen(),
    LibraryScreen(),
    ExploreScreen(),
-   AudioLibraryProfileScreen() 
+   AudioLibraryProfileScreen()
+
   ];
   
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.black,
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,

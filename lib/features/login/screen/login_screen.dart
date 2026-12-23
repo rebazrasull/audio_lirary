@@ -38,7 +38,10 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView( // Prevents overflow when keyboard appears
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16.0, 
+            vertical: 24.0
+            ),
           child: Form(
             key: _formKey,
             child: Column(

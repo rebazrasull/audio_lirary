@@ -17,10 +17,8 @@ class AudioBookDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.brown[100],
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.brown[100],
         centerTitle: true,
         elevation: 0.0,
         leading: IconButton(
