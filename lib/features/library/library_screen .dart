@@ -1,4 +1,5 @@
 import 'package:audio_library/features/library/children/pages/categories_children.dart';
+import 'package:audio_library/features/library/horror/pages/categories_horror.dart';
 import 'package:audio_library/features/library/mystery/pages/categories_mystery.dart';
 import 'package:audio_library/features/library/romance/pages/catagore.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +35,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
       onTap: (context) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) =>CategoriesRomance()),
+          MaterialPageRoute(builder: (_) =>CategoriesRomance()), // Replace with RomancePage
         );
       },
     ),
@@ -67,7 +68,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
        onTap: (context) {
         Navigator.push(
           context,
-           MaterialPageRoute(builder: (_) =>CategoriesChildren()), // Replace with ChildrensPage
+           MaterialPageRoute(builder: (_) =>CategoriesHorror()), // Replace with HorrorPage
         );
       }
     ),
@@ -78,7 +79,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
            onTap: (context) {
         Navigator.push(
           context,
-           MaterialPageRoute(builder: (_) =>CategoriesChildren()), // Replace with ChildrensPage
+           MaterialPageRoute(builder: (_) =>CategoriesRomance()), // Replace with ChildrensPage
         );
       }
     ),
@@ -89,7 +90,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
        onTap: (context) {
         Navigator.push(
           context,
-           MaterialPageRoute(builder: (_) =>CategoriesChildren()), // Replace with ChildrensPage
+           MaterialPageRoute(builder: (_) =>CategoriesRomance()), // Replace with ChildrensPage
         );
       }
     ),
@@ -100,7 +101,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
            onTap: (context) {
         Navigator.push(
           context,
-           MaterialPageRoute(builder: (_) =>CategoriesChildren()), // Replace with ChildrensPage
+           MaterialPageRoute(builder: (_) =>CategoriesRomance()), // Replace with ChildrensPage
         );
       }
     ),

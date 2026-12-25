@@ -1,7 +1,6 @@
 import 'package:audio_library/features/home/audiobook/audio_book_details_screen.dart';
 import 'package:flutter/material.dart';
 
-
 class CategoryItem {
   final String title;
   final String subtitle;
@@ -17,8 +16,6 @@ class CategoryItem {
 class CategoriesChildren extends StatelessWidget {
   const CategoriesChildren({super.key});
 
-
-  
   static const List<CategoryItem> _categories = [
     CategoryItem(
       title: 'The Merry Men, and Other Tales and Fables',
@@ -27,22 +24,22 @@ class CategoriesChildren extends StatelessWidget {
           'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/5979479-L.jpg',
     ),
     CategoryItem(
+      title: 'The Wonderful Story of Lincoln And the Meaning of His Life for the Youth and Patriotism of America',
+      subtitle: 'C. M. (Charles McClellan) Stevens',
+      imageUrl:
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/7224514-L.jpg',
+    ),
+    CategoryItem(
       title: 'Quarter-Back Bates',
       subtitle: 'Ralph Henry Barbour',
       imageUrl:
           'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/11914147-L.jpg',
     ),
-    CategoryItem(
+       CategoryItem(
       title: 'Laugh and play: A collection of original stories',
       subtitle: 'unknown',
       imageUrl:
           'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/2753029-L.jpg',
-    ),
-       CategoryItem(
-      title: 'With Kitchener in the Soudan: A Story of Atbara and Omdurman',
-      subtitle: 'G. A. (George Alfred) Henty',
-      imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/5647395-L.jpg',
     ),
        CategoryItem(
       title: 'Motor Boat Boys on the St. Lawrence Or, Solving the Mystery of the Thousand Islands',
@@ -51,10 +48,10 @@ class CategoriesChildren extends StatelessWidget {
           'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/15020941-L.jpg',
     ),
        CategoryItem(
-      title: 'Adventures in Alaska',
-      subtitle: 'Samuel Hall Young',
+      title: 'The Crew of the Water Wagtail',
+      subtitle: 'R. M. (Robert Michael) Ballantyne',
       imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/12000287-L.jpg',
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/2754302-L.jpg',
     ),
   ];
 
@@ -63,7 +60,7 @@ class CategoriesChildren extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.brown,
       appBar: AppBar(
-        title: const Text("Categories Children's"),
+        title: const Text('Categories Children'),
         backgroundColor: Colors.brown.shade800,
         foregroundColor: Colors.white,
       ),
@@ -169,7 +166,6 @@ class CategoriesChildren extends StatelessWidget {
           );
         },
       ),
-
     );
   }
 }

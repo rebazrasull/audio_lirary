@@ -1,29 +1,22 @@
 import 'package:audio_library/features/home/audiobook/audio_book_details_screen.dart';
-import 'package:audio_library/features/library/library_screen%20.dart';
 import 'package:flutter/material.dart';
 
-
-class CategoryItem{
-   final String title;
+class CategoryItem {
+  final String title;
   final String subtitle;
-   final String imageUrl;
+  final String imageUrl;
 
-   const CategoryItem({
-    
+  const CategoryItem({
     required this.title,
-     required this.subtitle,
-      required this.imageUrl
-      });
+    required this.subtitle,
+    required this.imageUrl,
+  });
 }
 
-  
-   const List<CategoryItem> _categories = [
-    CategoryItem(
-      title: 'Danger at the Drawbridge',
-      subtitle: 'Mildred A. (Mildred Augustine) Wirt',
-      imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/6275698-L.jpg',
-    ),
+class CategoriesMystery extends StatelessWidget {
+  const CategoriesMystery({super.key});
+
+  static const List<CategoryItem> _categories = [
     CategoryItem(
       title: 'The Trees of Pride',
       subtitle: 'G. K. (Gilbert Keith) Chesterton',
@@ -36,11 +29,23 @@ class CategoryItem{
       imageUrl:
           'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/2757005-L.jpg',
     ),
-       CategoryItem(
+    CategoryItem(
       title: 'Hoofbeats on the Turnpike',
       subtitle: 'Mildred A. (Mildred Augustine) Wirt',
       imageUrl:
           'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/6275927-L.jpg',
+    ),
+       CategoryItem(
+      title: 'The Secret of the Tower',
+      subtitle: 'Anthony Hope',
+      imageUrl:
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/5842015-L.jpg',
+    ),
+       CategoryItem(
+      title: 'A Secret Inheritance (Volume 2 of 3)',
+      subtitle: 'B. L. (Benjamin Leopold) Farjeon',
+      imageUrl:
+          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/5807401-L.jpg',
     ),
        CategoryItem(
       title: 'The Arrow of Fire A Mystery Story for Boys',
@@ -48,36 +53,15 @@ class CategoryItem{
       imageUrl:
           'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/12614454-L.jpg',
     ),
-       CategoryItem(
-      title: 'The Boy Ranchers in Death Valley; Or, Diamond X and the Poison Mystery',
-      subtitle: 'Willard F. Baker',
-      imageUrl:
-          'https://www.digitalbook.io/ol/covers.openlibrary.org/b/id/11564297-L.jpg',
-    ),
   ];
-
-class CategoriesMystery extends StatelessWidget {
-  const CategoriesMystery({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.brown,
       appBar: AppBar(
-       leading:GestureDetector(
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context)=>LibraryScreen())
-              );
-        },
-        child: Icon(Icons.arrow_back_ios)
-        ),
-       automaticallyImplyLeading: false,
-       centerTitle: true,
-       elevation: 0.0,
-       title: Text('Categories Mystery',),
-         backgroundColor: Colors.brown.shade800,
+        title: const Text('Categories Mystery'),
+        backgroundColor: Colors.brown.shade800,
         foregroundColor: Colors.white,
       ),
       body: ListView.builder(
