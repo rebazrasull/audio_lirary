@@ -77,7 +77,7 @@ class CategoriesChildren extends StatelessWidget {
             ),
             child: Card(
               elevation: 0,
-              color: Colors.white,
+              color: Colors.brown.shade200,
               clipBehavior: Clip.antiAlias,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12.0),

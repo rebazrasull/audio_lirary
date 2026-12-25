@@ -1,4 +1,6 @@
 import 'package:audio_library/features/library/children/pages/categories_children.dart';
+import 'package:audio_library/features/library/fantasy/pages/categories_fantasy.dart';
+import 'package:audio_library/features/library/flcation/pages/categories_flcation.dart';
 import 'package:audio_library/features/library/horror/pages/categories_horror.dart';
 import 'package:audio_library/features/library/mystery/pages/categories_mystery.dart';
 import 'package:audio_library/features/library/romance/pages/catagore.dart';
@@ -79,7 +81,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
            onTap: (context) {
         Navigator.push(
           context,
-           MaterialPageRoute(builder: (_) =>CategoriesRomance()), // Replace with ChildrensPage
+           MaterialPageRoute(builder: (_) =>CategoriesFantasy()), // Replace with FantasyPage
         );
       }
     ),
@@ -90,7 +92,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
        onTap: (context) {
         Navigator.push(
           context,
-           MaterialPageRoute(builder: (_) =>CategoriesRomance()), // Replace with ChildrensPage
+           MaterialPageRoute(builder: (_) =>CategoriesFlcation()), // Replace with FlcationPage
         );
       }
     ),
